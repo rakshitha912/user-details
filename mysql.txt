@@ -1,0 +1,40 @@
+USE signin_details;
+
+-- Drop if they already exist (optional, to avoid duplicates)
+DROP TABLE IF EXISTS uid_info;
+DROP TABLE IF EXISTS uid_info2;
+
+-- Create uid_info (with index)
+CREATE TABLE uid_info (
+  id INT NOT NULL AUTO_INCREMENT,
+  company VARCHAR(100) DEFAULT NULL,
+  topic VARCHAR(500) DEFAULT NULL,
+  peroid VARCHAR(100) DEFAULT NULL,
+  UID VARCHAR(250) DEFAULT NULL,
+  value TEXT,
+  access VARCHAR(100) DEFAULT NULL,
+  unit VARCHAR(50) DEFAULT NULL,
+  StandardUnit VARCHAR(50) DEFAULT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Add index to UID column (for faster lookups)
+CREATE INDEX idx_uid ON uid_info (UID);
+
+-- Create uid_info2 (without index)
+CREATE TABLE uid_info2 (
+  id INT NOT NULL AUTO_INCREMENT,
+  company VARCHAR(100) DEFAULT NULL,
+  topic VARCHAR(500) DEFAULT NULL,
+  peroid VARCHAR(100) DEFAULT NULL,
+  UID VARCHAR(250) DEFAULT NULL,
+  value TEXT,
+  access VARCHAR(100) DEFAULT NULL,
+  unit VARCHAR(50) DEFAULT NULL,
+  StandardUnit VARCHAR(50) DEFAULT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+USE signin_details;
+DROP INDEX idx_uid ON uid_info;
+
+
